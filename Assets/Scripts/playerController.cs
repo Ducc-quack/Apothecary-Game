@@ -12,7 +12,11 @@ public class Controller : MonoBehaviour
     public float lookSpeed = 21f;
     public float lookXLimit = 45f;
     public float gravity = -10f;
+    public float jumpHeight = 1.5f;
 
+    public LayerMask groundLayer;
+
+    [SerializeField] private bool Grounded;
 
     private float yRotation = 0f;
     private float xRotation = 0f;
@@ -28,9 +32,19 @@ public class Controller : MonoBehaviour
         Cursor.visible = false;  
     }
 
+    public void OnJump(InputAction.CallbackContext context)
+    {
+       if (context.performed && characterController.isGrounded)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        } 
+    }
+
     // Update is called once per frame
     void Update()
     {
+        
+        Grounded = characterController.isGrounded;
 
         float mouseX = Input.GetAxisRaw("Mouse X") * lookSpeed;
         float mouseY = Input.GetAxisRaw("Mouse Y") * lookSpeed;
@@ -48,6 +62,9 @@ public class Controller : MonoBehaviour
 
         Vector3 move = (transform.right * moveX + transform.forward * moveZ).normalized;
         characterController.Move(move * walkSpeed * Time.deltaTime);
+
+        bool isGrounded = Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
+
 
         if (characterController.isGrounded && velocity.y < 0)
         {

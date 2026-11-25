@@ -458,9 +458,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCamera: {fileID: 330585545}
   walkSpeed: 6
-  lookSpeed: 21
+  lookSpeed: 7
   lookXLimit: 45
   gravity: -10
+  jumpHeight: 1.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  Grounded: 0
 --- !u!143 &1341827554
 CharacterController:
   m_ObjectHideFlags: 0
@@ -514,7 +519,7 @@ GameObject:
   - component: {fileID: 1435966344}
   - component: {fileID: 1435966343}
   - component: {fileID: 1435966342}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
