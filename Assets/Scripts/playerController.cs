@@ -11,10 +11,13 @@ public class Controller : MonoBehaviour
     public float walkSpeed = 6f;
     public float lookSpeed = 21f;
     public float lookXLimit = 45f;
+    public float gravity = -10f;
+
+
     private float yRotation = 0f;
     private float xRotation = 0f;
-    private Vector3 moveDirection = Vector3.zero;
-    private float rotation = 0;
+
+    private Vector3 velocity;
     private CharacterController characterController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,19 +31,32 @@ public class Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float moveX = Input.GetAxisRaw("Horizontal");
-        float moveY = Input.GetAxisRaw("Vertical");
 
         float mouseX = Input.GetAxisRaw("Mouse X") * lookSpeed;
         float mouseY = Input.GetAxisRaw("Mouse Y") * lookSpeed;
-        
-        Vector3 moveDirection = new Vector3(moveX, 0f, moveY).normalized * walkSpeed * Time.deltaTime;
-        
+                
 
         yRotation -= mouseX;
         xRotation += mouseY;
 
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+
+        transform.Rotate(Vector3.up * mouseX);
+
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveZ = Input.GetAxisRaw("Vertical");
+
+        Vector3 move = (transform.right * moveX + transform.forward * moveZ).normalized;
+        characterController.Move(move * walkSpeed * Time.deltaTime);
+
+        if (characterController.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+
+        velocity.y += gravity * Time.deltaTime;
+
+        characterController.Move(velocity * Time.deltaTime);
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
