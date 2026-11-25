@@ -1,0 +1,13 @@
+{
+  "name": "dev.blizz606.unity-hackatime",
+  "version": "1.0.3",
+  "displayName": "Hackatime for Unity",
+  "description": "Install-and-go Hackatime time tracking for the Unity Editor.",
+  "unity": "2022.3",
+  "documentationUrl": "https://github.com/Blizz606/hackatime-unity#readme",
+  "changelogUrl": "https://github.com/Blizz606/hackatime-unity/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Blizz606/hackatime-unity/blob/main/LICENSE",
+  "author": { "name": "Blizz606" },
+  "keywords": ["hackatime", "hackclub", "wakatime", "time-tracking", "unity"],
+  "license": "MIT"
+}
