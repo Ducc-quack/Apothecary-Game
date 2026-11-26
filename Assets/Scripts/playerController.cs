@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
-public class Controller : MonoBehaviour
+public class playerController : MonoBehaviour
 {
 
     public Camera playerCamera;
@@ -13,6 +14,8 @@ public class Controller : MonoBehaviour
     public float lookXLimit = 45f;
     public float gravity = -10f;
     public float jumpHeight = 1.5f;
+    public bool spacePressed;
+
 
     public LayerMask groundLayer;
 
@@ -34,17 +37,22 @@ public class Controller : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-       if (context.performed && characterController.isGrounded)
+       if (context.performed && Grounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        } 
+            spacePressed = true;
+        }
+        else
+        {
+            spacePressed = false;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
         
-        Grounded = characterController.isGrounded;
+        Grounded = characterController.isGrounded || Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
 
         float mouseX = Input.GetAxisRaw("Mouse X") * lookSpeed;
         float mouseY = Input.GetAxisRaw("Mouse Y") * lookSpeed;
@@ -54,7 +62,7 @@ public class Controller : MonoBehaviour
         xRotation += mouseY;
 
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-
+        playerCamera.transform.localRotation = Quaternion.Euler(-xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
 
         float moveX = Input.GetAxisRaw("Horizontal");
