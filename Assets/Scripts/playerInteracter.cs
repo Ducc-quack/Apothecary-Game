@@ -6,6 +6,7 @@ public class PlayerInteracter : MonoBehaviour
     public float interactRange;
     public KeyCode interactKey = KeyCode.E;
     public Door DoorInstance;
+    public Cube CubeInstance;
 
     public InteractMessage interactMessage; 
 

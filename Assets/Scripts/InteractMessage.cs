@@ -9,13 +9,11 @@ public class InteractMessage : MonoBehaviour
     public void ShowMessage(string newMessage)
     {
         messageText.text = newMessage;
-        Debug.Log("Message Shown");
     }
 
     // Update is called once per frame
     public void ClearMessage()
     {
         messageText.text = "";
-        Debug.Log("Message Cleared");
     }
 }

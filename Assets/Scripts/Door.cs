@@ -11,12 +11,10 @@ public class Door : MonoBehaviour, IInteracter
         if (isOpen == true)
         {
             transform.Rotate(0f, 90f, 0f);
-            Debug.Log("Door Opened");
         }
         else
         {
             transform.Rotate(0f, -90f, 0f);
-            Debug.Log("Door Closed");
         }
     }
         
