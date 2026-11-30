@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   itemName: Buttercup
-  icon: {fileID: 21300000, guid: d577d4ad784d37844855be906400db04, type: 3}
+  icon: {fileID: 21300000, guid: c9259fc6f316aaa45aa5e9f07bbdd946, type: 3}
   isStackable: 1
   maxStack: 10

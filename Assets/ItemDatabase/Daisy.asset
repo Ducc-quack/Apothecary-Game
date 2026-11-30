@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: reze
   itemName: Daisy
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cafe6a7f4db709a44808ec30327c24e4, type: 3}
   isStackable: 1
   maxStack: 10
