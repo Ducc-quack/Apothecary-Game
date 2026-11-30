@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -15,10 +17,7 @@ public class InventoryUI : MonoBehaviour
             InventoryManager.Instance.OnInventoryChanged += UpdateUI;
             UpdateUI();
         }
-        if (inventoryPanel != null)
-        {
-            inventoryPanel.SetActive(false);
-        }
+        SetInventory(false);   
     }
 
     private void OnDestroy()
@@ -27,6 +26,8 @@ public class InventoryUI : MonoBehaviour
         {
             InventoryManager.Instance.OnInventoryChanged -= UpdateUI;
         }
+        Time.timeScale = 1f;
+
     }
 
     // Update is called once per frame
@@ -38,12 +39,31 @@ public class InventoryUI : MonoBehaviour
 
             if (inventoryPanel != null)
             {
-                inventoryPanel.SetActive(!inventoryPanel.activeSelf);
+                SetInventory(!inventoryPanel.activeSelf);
                 Debug.Log("Inventory Opened");
             }
         }
 
     }
+
+    private void SetInventory(bool isOpen)
+    {
+        if (inventoryPanel != null)
+        {
+            inventoryPanel.SetActive(isOpen);
+        }
+
+        if (!isOpen && InventoryToolTip.Instance != null)
+        {
+            InventoryToolTip.Instance.HideToolTip();
+        }
+
+        Time.timeScale = isOpen ? 0f : 1f;
+
+        Cursor.lockState = isOpen ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = isOpen;
+    }
+
     private void UpdateUI()
     {
         foreach (Transform child in slotsParent)

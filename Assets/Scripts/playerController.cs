@@ -18,8 +18,8 @@ public class playerController : MonoBehaviour
 
 
     public LayerMask groundLayer;
-
-    [SerializeField] private bool Grounded;
+    private bool Focused;
+    private bool Grounded;
 
     private float yRotation = 0f;
     private float xRotation = 0f;
@@ -31,8 +31,7 @@ public class playerController : MonoBehaviour
     void Start()
     {
         characterController = GetComponent<CharacterController>();
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;  
+        Focused = true;
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -51,9 +50,14 @@ public class playerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Time.timeScale == 0f) return;
+
+        Cursor.lockState = Focused ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = Focused ? false : true;
+
         
         Grounded = characterController.isGrounded || Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
-
+        
         float mouseX = Input.GetAxisRaw("Mouse X") * lookSpeed;
         float mouseY = Input.GetAxisRaw("Mouse Y") * lookSpeed;
                 
@@ -62,7 +66,11 @@ public class playerController : MonoBehaviour
         xRotation += mouseY;
 
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-        playerCamera.transform.localRotation = Quaternion.Euler(-xRotation, 0f, 0f);
+        if (Focused == true)
+        {
+            playerCamera.transform.localRotation = Quaternion.Euler(-xRotation, 0f, 0f);
+
+        }
         transform.Rotate(Vector3.up * mouseX);
 
         float moveX = Input.GetAxisRaw("Horizontal");
@@ -85,9 +93,11 @@ public class playerController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Cursor.lockState = CursorLockMode.None;
-
-            Cursor.visible = true;
+            Focused = false;
+        }
+        else
+        {
+            Focused = true;
         }
     }
 }
