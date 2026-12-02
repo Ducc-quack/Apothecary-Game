@@ -1,0 +1,61 @@
+using UnityEngine;
+using System.Collections;
+using TMPro;
+
+public class playerSleep : MonoBehaviour, IInteracter, ISleeper
+{
+    public bool isSleeping;
+
+    public CanvasGroup fadeCanvasGroup;
+    public TextMeshProUGUI dayText;
+
+    public int currentDay = 1;
+    public float fadeDuration = 1f;
+    public float blackScreenHoldTime = 1.5f;
+
+    public void Sleep()
+    {
+        if (isSleeping) return;
+
+        StartCoroutine(SleepSequence());
+    }
+
+    private IEnumerator SleepSequence()
+    {
+        isSleeping = true;
+        dayText.text = "Day " + currentDay;
+
+        yield return StartCoroutine(Fade(0f, 1f));
+
+        yield return new WaitForSeconds(0.5f);
+        currentDay++;
+        dayText.text = "Day " + currentDay;
+
+        yield return StartCoroutine(Fade(1f, 0f));
+
+        isSleeping = false;
+    }
+
+    private IEnumerator Fade(float startAlpha, float endAlpha)
+    {
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            fadeCanvasGroup.alpha = Mathf.Lerp(startAlpha, endAlpha, elapsed / fadeDuration);
+            yield return null;
+        }
+        fadeCanvasGroup.alpha = endAlpha;
+    }
+
+    // Update is called once per frame
+    public void Interact()
+    {
+        Sleep();
+    }
+
+    public string GetInteractText()
+    {
+        return("Sleep?");
+    }
+}
