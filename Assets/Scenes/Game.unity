@@ -752,6 +752,50 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 1
+--- !u!1 &500638646
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 500638648}
+  - component: {fileID: 500638647}
+  m_Layer: 0
+  m_Name: MailManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &500638647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500638646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5911ac92b8ebd034eb8d18d5d63e3bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &500638648
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500638646}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.2763305, y: 5.349224, z: 12.3249445}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &504588851
 GameObject:
   m_ObjectHideFlags: 0
@@ -2568,6 +2612,122 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: b44c85775c2aba9479acc61ed361ee4b, type: 2}
   amount: 1
+--- !u!1001 &2050146216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.9541688
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.57
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.889471
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      propertyPath: m_Name
+      value: Mailbox
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2050146218}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2050146219}
+  m_SourcePrefab: {fileID: 100100000, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+--- !u!1 &2050146217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7559e6a288d9b564d9f2e6958cfe26f2, type: 3}
+  m_PrefabInstance: {fileID: 2050146216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2050146218
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050146217}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.14, y: 2.51, z: 4}
+  m_Center: {x: 0, y: 6.35, z: 0}
+--- !u!114 &2050146219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050146217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbf995188e77280409613793413ed5d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MailItemData: {fileID: 0}
+  MailAmount: 0
+  HasMail: 0
 --- !u!1001 &2098968344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2683,3 +2843,5 @@ SceneRoots:
   - {fileID: 2098968344}
   - {fileID: 189419781}
   - {fileID: 667762434}
+  - {fileID: 2050146216}
+  - {fileID: 500638648}
