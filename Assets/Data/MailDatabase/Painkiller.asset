@@ -15,3 +15,5 @@ MonoBehaviour:
   id: 3
   MailName: Painkiller
   Message: I'm running low on painkillers. Please make some more
+  itemData: {fileID: 11400000, guid: 2c3a0321973092948bec52eecaa65633, type: 2}
+  icon: {fileID: 21300000, guid: 9ede9712df58f9646b30eee096a5fc83, type: 3}

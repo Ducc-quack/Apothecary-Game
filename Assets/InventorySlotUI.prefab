@@ -380,3 +380,7 @@ MonoBehaviour:
   iconImage: {fileID: 1881067650368653816}
   amountText: {fileID: 8841281587063045518}
   panel: {fileID: 5479316521003228319}
+  mailItemData: {fileID: 11400000, guid: 2c3a0321973092948bec52eecaa65633, type: 2}
+  mailSubMenu: {fileID: 0}
+  subButtons:
+  - {fileID: 0}

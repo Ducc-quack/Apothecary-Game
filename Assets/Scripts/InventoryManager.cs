@@ -19,6 +19,7 @@ public class InventoryManager: MonoBehaviour
     public static InventoryManager Instance {get; private set;}
     public List<InventorySlot> inventory = new List<InventorySlot>();
     public event Action OnInventoryChanged;
+    public List<MailData> collectedMail = new List<MailData>();
 
     private void Awake()
     {
@@ -56,6 +57,16 @@ public class InventoryManager: MonoBehaviour
         inventory.Add(new InventorySlot(itemToAdd, amount));
         OnInventoryChanged?.Invoke();
     }
+    public void AddMail(MailData mailToAdd)
+    {
+        if (mailToAdd == null) return;
+        collectedMail.Add(mailToAdd);
+        AddItem(mailToAdd.itemData, 1);
+    }
+    public void ClearAllMail(ItemData mailItemData)
+    {
+        collectedMail.Clear();
+        inventory.RemoveAll(slot => slot.item == mailItemData);
+        OnInventoryChanged?.Invoke();
+    }
 }
-    
-

@@ -8,10 +8,11 @@ public class playerSleep : MonoBehaviour, IInteracter, ISleeper
 
     public CanvasGroup fadeCanvasGroup;
     public TextMeshProUGUI dayText;
-
+    public Mail Mail;
     public int currentDay = 1;
     public float fadeDuration = 1f;
     public float blackScreenHoldTime = 1.5f;
+    public ItemData mailItemData;
 
     public void Sleep()
     {
@@ -26,6 +27,12 @@ public class playerSleep : MonoBehaviour, IInteracter, ISleeper
         dayText.text = "Day " + currentDay;
 
         yield return StartCoroutine(Fade(0f, 1f));
+
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.ClearAllMail(mailItemData);
+        }
+        Mail.Sleep();
 
         yield return new WaitForSeconds(0.5f);
         currentDay++;
