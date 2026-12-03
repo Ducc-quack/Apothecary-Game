@@ -20,6 +20,10 @@ public class MailSubButtonUI : MonoBehaviour
         if (countPanel != null) countPanel.SetActive(amount > 1);
 
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => Debug.Log($"Clicked: {assignedMail.MailName} - {assignedMail.Message}"));
+        button.onClick.AddListener(() =>
+        {
+           MailReaderUI.Instance.OpenLetter(assignedMail);
+           transform.parent.gameObject.SetActive(false);
+        });
     }
 }
