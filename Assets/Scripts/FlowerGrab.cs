@@ -23,6 +23,6 @@ public class FlowerGrab : MonoBehaviour, IInteracter, IGrabber
 
     public string GetInteractText()
     {
-        return "Pick Flower";
+        return "Pick Herb";
     } 
 }
