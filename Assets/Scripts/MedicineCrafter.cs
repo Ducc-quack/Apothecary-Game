@@ -80,9 +80,9 @@ public class MedicineCrafter : MonoBehaviour, IInteracter
 
     private ItemData GetSpecificPlantFor(ItemData medicine)
     {
-        if (medicine == headacheBalmData) return turmericData;
+        if (medicine == headacheBalmData) return lavenderData;
         if (medicine == stomachacheBalmData) return chamomileData;
-        if (medicine == painkillerBalmData) return lavenderData;
+        if (medicine == painkillerBalmData) return turmericData;
         return null;
     }
 
