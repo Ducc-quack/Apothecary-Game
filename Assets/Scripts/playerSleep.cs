@@ -19,6 +19,12 @@ public class playerSleep : MonoBehaviour, IInteracter, ISleeper
         if (isSleeping) return;
 
         StartCoroutine(SleepSequence());
+
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.ClearCompletedQuests();
+            PlantSpawner.Instance.SpawnDailyPlants();
+        }
     }
 
     private IEnumerator SleepSequence()
