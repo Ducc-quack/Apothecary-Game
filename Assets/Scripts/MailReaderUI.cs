@@ -19,5 +19,13 @@ public class MailReaderUI : MonoBehaviour
         titleText.text = mail.MailName;
         messageText.text = mail.Message;
         letterPanel.SetActive(true);
+        
+        if (mail.isQuestRequest && mail.RequestedMedicine != null && InventoryManager.Instance != null)
+        {
+            if (InventoryManager.Instance.ConsumeSingleMail(mail))
+            {
+                QuestManager.Instance?.AcceptQuest(mail);
+            }
+        }
     }
 }

@@ -7,5 +7,7 @@ public class MailData : ScriptableObject
     public string MailName;
     public string Message;
     public ItemData itemData;
+    public ItemData RequestedMedicine;
     public Sprite icon;
+    public bool isQuestRequest;
 }
