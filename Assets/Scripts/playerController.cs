@@ -50,6 +50,7 @@ public class playerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GrindingMinigameUI.IsMinigameOpen) return;
         if(Time.timeScale == 0f) return;
 
         Cursor.lockState = Focused ? CursorLockMode.Locked : CursorLockMode.None;
