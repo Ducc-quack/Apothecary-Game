@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 10
   itemName: Headache Medicine
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e97caedff20cdc54cb89d15f9a402b1e, type: 3}
   isStackable: 1
   maxStack: 10
