@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
-using System;
 
 public class QuestManager : MonoBehaviour
 {
@@ -14,6 +13,7 @@ public class QuestManager : MonoBehaviour
     private HashSet<string> completedQuestIds = new HashSet<string>();
     public List<MailData> activeQuests = new List<MailData>();
     public List<MailData> completedQuests = new List<MailData>();
+    public EndScene EndScene;
 
     private void Start()
     {
@@ -68,6 +68,11 @@ public class QuestManager : MonoBehaviour
         if (moneySlider != null)
         {
             moneySlider.value = currentMoney;
+        }
+
+        if (currentMoney >= maxMoney && EndScene != null)
+        {
+            EndScene.ShowEndScreen();
         }
     }
 

@@ -9,10 +9,19 @@ public class playerSleep : MonoBehaviour, IInteracter, ISleeper
     public CanvasGroup fadeCanvasGroup;
     public TextMeshProUGUI dayText;
     public Mail Mail;
-    public int currentDay = 1;
+    public int currentDay = 0;
     public float fadeDuration = 1f;
     public float blackScreenHoldTime = 1.5f;
     public ItemData mailItemData;
+
+    private void Start()
+    {
+        Sleep();
+        if (Mail != null && Mail.hasSentFirstDayMail)
+        {
+            Mail.Sleep();
+        }
+    }
 
     public void Sleep()
     {

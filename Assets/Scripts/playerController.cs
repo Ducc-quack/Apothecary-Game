@@ -92,14 +92,5 @@ public class playerController : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
 
         characterController.Move(velocity * Time.deltaTime);
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Focused = false;
-        }
-        else
-        {
-            Focused = true;
-        }
     }
 }

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d34d5685d16be46b34723560b8eff6, type: 3}
+  m_Name: CityMail
+  m_EditorClassIdentifier: 
+  id: 100
+  MailName: Scholarship Offer!!
+  Message: Congratulations, you have been awarded a scholarship to the city's top
+    university! Your classes have been paid in full.
+  itemData: {fileID: 11400000, guid: 2c3a0321973092948bec52eecaa65633, type: 2}
+  RequestedMedicine: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9ede9712df58f9646b30eee096a5fc83, type: 3}
+  isQuestRequest: 0

@@ -7,6 +7,7 @@ public class MailReaderUI : MonoBehaviour
     public GameObject letterPanel;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI messageText;
+    public MailData scholarshipMail;
 
     public void Awake()
     {
@@ -19,6 +20,11 @@ public class MailReaderUI : MonoBehaviour
         titleText.text = mail.MailName;
         messageText.text = mail.Message;
         letterPanel.SetActive(true);
+
+        if (mail == scholarshipMail && PlayerTextBox.Instance != null)
+        {
+            PlayerTextBox.Instance.ShowThought("I'd need around $200 for the train ticket there");
+        }
         
         if (mail.isQuestRequest && mail.RequestedMedicine != null && InventoryManager.Instance != null)
         {
