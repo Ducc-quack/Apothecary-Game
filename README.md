@@ -9,6 +9,7 @@ B to open botany book that gives you a description of each plant and what they m
 
 Tutorial:
 E to interact with anything that has a text popup
+Get mail from your mailbox outside your house
 Read your mail to get a quest
 View quests and current money progress on clipboard inside house 
 Collect the right plants and make medicine
