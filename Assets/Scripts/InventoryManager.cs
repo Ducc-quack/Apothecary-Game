@@ -43,7 +43,7 @@ public class InventoryManager: MonoBehaviour
                     if (amount <= spaceLeft)
                     {
                         slot.stackSize += amount;
-                    OnInventoryChanged?.Invoke();
+                        OnInventoryChanged?.Invoke();
                     return;
                     }
                     else

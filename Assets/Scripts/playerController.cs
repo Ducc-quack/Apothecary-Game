@@ -10,7 +10,7 @@ public class playerController : MonoBehaviour
     public Camera playerCamera;
 
     public float walkSpeed = 6f;
-    public float lookSpeed = 21f;
+    public float lookSpeed = 2f;
     public float lookXLimit = 45f;
     public float gravity = -10f;
     public float jumpHeight = 1.5f;

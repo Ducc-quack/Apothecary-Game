@@ -9,7 +9,7 @@ public class PlayerTextBox : MonoBehaviour
 
     public GameObject thoughtBox;
     public TextMeshProUGUI thoughtText;
-    public float displayDuration = 4f;
+    public float displayDuration = 2f;
 
     private Coroutine hideCoroutine;
 

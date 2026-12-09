@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class BotanyBook : MonoBehaviour
 {
@@ -59,7 +58,7 @@ public class BotanyBook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         isBookOpen = false;
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
     }
 
     public void NextPage()

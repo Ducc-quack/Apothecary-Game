@@ -24,6 +24,7 @@ public class MailReaderUI : MonoBehaviour
         if (mail == scholarshipMail && PlayerTextBox.Instance != null)
         {
             PlayerTextBox.Instance.ShowThought("I'd need around $200 for the train ticket there");
+            InventoryManager.Instance.ConsumeSingleMail(mail);
         }
         
         if (mail.isQuestRequest && mail.RequestedMedicine != null && InventoryManager.Instance != null)
